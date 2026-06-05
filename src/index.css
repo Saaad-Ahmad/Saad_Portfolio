@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  --color-theme-crimson: #4d122f;
+  --color-theme-base: #0a0a0a;
+  --color-theme-bg: #000000;
+  --color-theme-primary: #2a0a1a;
+  --color-theme-accent: #e8a0b4;
+  --color-theme-light: #f5f0eb;
+
+  --font-sans: "Inter", sans-serif;
+  --font-heading: "Outfit", sans-serif;
+  
+  --animate-fadeInUp: fadeInUp 0.8s ease forwards;
+  --animate-blob: blob 8s ease-in-out infinite;
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes blob {
+    0%,
+    100% {
+      border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+    }
+
+    50% {
+      border-radius: 40% 60% 70% 30% / 40% 70% 30% 60%;
+    }
+  }
+
+  @keyframes shimmer {
+    100% {
+      transform: translateX(100%);
+    }
+  }
+
+  @keyframes marquee {
+    0% {
+      transform: translateX(0%);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+body {
+  @apply bg-theme-bg text-theme-light font-sans antialiased overflow-x-hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  @apply font-heading tracking-tight;
+}
